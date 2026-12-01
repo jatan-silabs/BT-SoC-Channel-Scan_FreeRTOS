@@ -35,6 +35,7 @@
 #include "sl_main_init.h"
 #include "sl_simple_button_instances.h"
 #include "sl_simple_led_instances.h"
+#include "channel_scan.h"
 
 // The advertising set handle allocated from Bluetooth stack.
 static uint8_t advertising_set_handle = 0xff;
@@ -90,6 +91,9 @@ void app_process_action(void)
 void sl_bt_on_event(sl_bt_msg_t *evt)
 {
   sl_status_t sc;
+
+  // Let the channel scan module see every stack event.
+  channel_scan_on_bt_event(evt);
 
   switch (SL_BT_MSG_ID(evt->header)) {
     // -------------------------------

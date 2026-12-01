@@ -21,6 +21,7 @@ readme:
 source:
 - path: app.c
 - path: app_freertos.c
+- path: channel_scan.c
 tag:
 - hwfilter:board:simple_button:btn0
 - hwfilter:board:simple_led:led0
@@ -32,6 +33,8 @@ include:
 - path: .
   file_list:
   - path: app.h
+  - path: channel_scan.h
+  - path: channel_scan_config.h
 sdk:
   vendor: silabs
   id: simplicity_sdk
@@ -89,7 +92,15 @@ component:
   id: mpu
 - package: simplicity_sdk
   vendor: silabs
+  id: rail_lib_multiprotocol
+- package: simplicity_sdk
+  vendor: silabs
   id: rail_util_pti
+- package: simplicity_sdk
+  instance:
+  - inst0
+  vendor: silabs
+  id: sl_rail_util_init
 - package: simplicity_sdk
   instance:
   - btn0
@@ -516,15 +527,6 @@ autoselected_components:
   id: rail_lib
 - package: simplicity_sdk
   vendor: silabs
-  id: rail_lib_singleprotocol
-- package: simplicity_sdk
-  vendor: silabs
-  id: rail_lib_singleprotocol_alpha_chips
-- package: simplicity_sdk
-  vendor: silabs
-  id: rail_lib_singleprotocol_internal_chips_dummy
-- package: simplicity_sdk
-  vendor: silabs
   id: rail_util_features
 - package: simplicity_sdk
   vendor: silabs
@@ -643,6 +645,10 @@ template_contribution:
     include: app.h
     handler: app_init_bt
 configuration:
+- name: SL_RAIL_UTIL_INIT_PROTOCOLS_INST0_ENABLE
+  value: '1'
+- name: SL_RAIL_UTIL_INIT_PROTOCOL_INST0_DEFAULT
+  value: SL_RAIL_UTIL_PROTOCOL_BLE_1MBPS
 - name: SL_STACK_SIZE
   value: '2000'
 - name: configTOTAL_HEAP_SIZE

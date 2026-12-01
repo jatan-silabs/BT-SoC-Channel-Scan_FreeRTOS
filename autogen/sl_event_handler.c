@@ -5,6 +5,7 @@
 #include "sl_rail_util_compatible_pa.h"
 #include "sl_rail_util_power_manager_init.h"
 #include "sl_rail_util_pti.h"
+#include "sl_rail_util_init.h"
 #include "sl_board_control.h"
 #include "sl_dma_manager_instances.h"
 #include "sl_hfxo_manager.h"
@@ -93,6 +94,7 @@ void sl_stack_init(void)
   sl_rail_util_pa_init();
   sl_rail_util_power_manager_init();
   sl_rail_util_pti_init();
+  sl_rail_util_init();
   sli_bt_stack_functional_init();
 }
 

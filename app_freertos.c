@@ -36,6 +36,7 @@
 #include "sl_main_init.h"
 #include "app.h"
 #include "app_assert.h"
+#include "channel_scan.h"
 
 #define APP_TASK_NAME          "app_task"
 #define APP_TASK_STACK_SIZE    512u
@@ -66,6 +67,8 @@ void app_init_bt(void)
   // Create a semaphore for button state
   button_semaphore = xSemaphoreCreateCounting(UINT16_MAX, 0);
   app_assert(button_semaphore != NULL, "Button semaphore creation failed.");
+  // Create the 2.4 GHz channel scan task. It starts on the boot event.
+  channel_scan_init();
 }
 
 /******************************************************************************

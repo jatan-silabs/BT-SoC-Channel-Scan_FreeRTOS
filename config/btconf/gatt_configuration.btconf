@@ -63,5 +63,16 @@
         </properties>
       </characteristic>
     </service>
+    <service advertise="false" name="Channel Scan" requirement="mandatory" sourceId="" type="primary" uuid="1bbb626c-c092-4fb8-8075-464acab532c3">
+      <informativeText>Periodic 2.4 GHz energy report for the 40 BLE RF channels, measured with RAIL.</informativeText>
+      <characteristic const="false" id="channel_energy_report" name="Channel Energy Report" sourceId="" uuid="2b495dde-40f6-4845-ac5c-c875753822cb">
+        <informativeText>See CHANNEL_SCAN.md for the 164-byte layout.</informativeText>
+        <value length="164" type="hex" variable_length="false"/>
+        <properties>
+          <read authenticated="false" bonded="false" encrypted="false"/>
+          <notify authenticated="false" bonded="false" encrypted="false"/>
+        </properties>
+      </characteristic>
+    </service>
   </gatt>
 </project>
